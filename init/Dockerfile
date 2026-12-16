@@ -1,4 +1,4 @@
-ARG DOCKER_TAG=pharos_community_v0.19.0_ec020304_1209
+ARG DOCKER_TAG=pharos_community_v0.12.2_f301031a_0422
 ARG DOCKER_REPO=public.ecr.aws/k2g7b7g1/pharos
 
 FROM ${DOCKER_REPO}:${DOCKER_TAG}
