@@ -6,7 +6,7 @@ FROM ${DOCKER_REPO}:${DOCKER_TAG}
 COPY fetch-snapshot.sh /usr/local/bin/
 RUN chmod -R 755 /usr/local/bin/*
 
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get install -y ca-certificates tzdata aria2 curl zstd lz4 \
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC apt-get install -y ca-certificates tzdata aria2 curl jq zstd lz4 \
         && rm -rf /var/lib/apt/lists/*
 
 ENTRYPOINT [ "fetch-snapshot.sh" ]

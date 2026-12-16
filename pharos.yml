@@ -22,6 +22,7 @@ services:
       GENESIS_URL: "${GENESIS_URL}"
       VERSION_URL: "${VERSION_URL}"
       PHAROS_CONF_URL: "${PHAROS_CONF_URL}"
+      PHAROS_MAX_BATCH_REQUEST_SIZE: "${PHAROS_MAX_BATCH_REQUEST_SIZE:-250}"
       CONSENSUS_KEY_PWD: "${CONSENSUS_KEY_PWD}"
       PORTAL_SSL_PWD: "${CONSENSUS_KEY_PWD}"
       # The init container runs the node once to bootstrap keys + base chain
