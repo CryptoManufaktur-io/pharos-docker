@@ -49,7 +49,8 @@ Key `.env` values:
 | Variable | Default | Notes |
 | --- | --- | --- |
 | `NODE_DOCKER_REPO` | `public.ecr.aws/k2g7b7g1/pharos` | Official image repository |
-| `NODE_DOCKER_TAG` | `pharos_community_v0.12.2_f301031a_0422` | Pinned image tag |
+| `NODE_DOCKER_TAG` | `pharos_community_v0.19.0_ec020304_1209` | Pinned image tag |
+| `PHAROS_MAX_BATCH_REQUEST_SIZE` | `250` | Largest JSON-RPC batch accepted; the node default is 20 |
 | `RPC_PORT` | `18100` | HTTP JSON-RPC |
 | `WS_PORT` | `18200` | WebSocket JSON-RPC |
 | `P2P_PORT` | `19000` | P2P TCP |

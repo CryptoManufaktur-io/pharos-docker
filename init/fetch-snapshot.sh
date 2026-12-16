@@ -49,6 +49,25 @@ fetch_configs() {
   wget -O "${PHAROS_CONF}" "${PHAROS_CONF_URL}"
 }
 
+# Raise the JSON-RPC batch limit in pharos.conf. The node defaults to 20 requests
+# per batch and rejects larger ones, which breaks clients that batch more. Runs on
+# every start (not only first init) so existing nodes pick it up. Idempotent.
+apply_conf_overrides() {
+  local size="${PHAROS_MAX_BATCH_REQUEST_SIZE:-250}"
+  if [ ! -f "${PHAROS_CONF}" ]; then
+    log "WARNING: ${PHAROS_CONF} not found; skipping conf overrides"
+    return 0
+  fi
+  case "${size}" in
+    ''|*[!0-9]*) log "ERROR: PHAROS_MAX_BATCH_REQUEST_SIZE must be a number, got '${size}'"; return 1 ;;
+  esac
+  log "Setting session_manager.max_batch_request_size=${size} in ${PHAROS_CONF}"
+  jq --argjson n "${size}" \
+    '.chain.startup_config.config.session_manager.max_batch_request_size = $n' \
+    "${PHAROS_CONF}" > "${PHAROS_CONF}.tmp"
+  mv "${PHAROS_CONF}.tmp" "${PHAROS_CONF}"
+}
+
 # Bootstrap keys + base chain data with `pharos_cli genesis`, mirroring the
 # pre-genesis setup of the node's /app/docker-entrypoint.sh (pinned image).
 # genesis self-terminates, so there is no node process to stop.
@@ -154,6 +173,8 @@ main() {
   else
     restore
   fi
+
+  apply_conf_overrides
 
   # Always refresh the upstream VERSION file (matches prior behavior).
   fetch_version
